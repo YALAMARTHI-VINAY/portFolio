@@ -6,7 +6,7 @@ const D = window.PORTFOLIO;
 /* ---------- Hidden Gems ---------- */
 const GEMS = [
   { id: "konami", title: "Friendly Greeting", hint: "Just say hi to the page (with the keyboard)." },
-  { id: "avatar", title: "Wake the Sprite", hint: "Pixel people respond to attention. How much?" },
+  { id: "avatar", title: "Name Game", hint: "Give the big name five taps." },
   { id: "sudo", title: "Privileged Access", hint: "A four-letter command unlocks the prompt." },
   { id: "console", title: "Inspector Gadget", hint: "Curious devs read between the elements." },
   { id: "live", title: "Off the Record", hint: "The little green light isn't just decoration." }
@@ -141,12 +141,11 @@ function Nav({ active, onContact, theme, onToggleTheme }) {
   };
   const links = [
     { id: "about", label: "About" },
-    { id: "experience", label: "Experience" },
-    { id: "education", label: "Education" },
-    { id: "featured", label: "Featured" },
+    { id: "featured", label: "Products" },
     { id: "projects", label: "Projects" },
+    { id: "experience", label: "Journey" },
     { id: "courses", label: "Community" },
-    { id: "contact", label: "Contact" }
+    { id: "education", label: "Education" }
   ];
   return (
     <header className="nav">
@@ -184,36 +183,28 @@ function Nav({ active, onContact, theme, onToggleTheme }) {
 }
 
 /* ---------- Hero ---------- */
-function Hero({ onAvatarClick, onLiveClick, avatarFx, theme }) {
+function Hero({ theme, onNameClick, onLiveClick }) {
   return (
     <section className="hero" id="top">
       <div className="wrap hero-grid">
         <div className="hero-eyebrow">
-          <span className="eyebrow"><span className="num">01</span> / Portfolio · 2026</span>
+          <span className="eyebrow"><span className="num">01</span> / Personal Website · 2026</span>
         </div>
-        <h1>
-          Vinay<br />Sanyasi<em>.</em>
+        <h1 onClick={onNameClick}>
+          Vinay<br />Yalamarthi<em>.</em>
         </h1>
-        <div className="avatar-card">
-          <div className={`avatar-frame ${avatarFx}`} onClick={onAvatarClick}>
-            <img
-              src={theme === "dark" ? "assets/avatar-dark.jpg" : "assets/avatar.jpg"}
-              alt="Vinay Sanyasi Setty — pixel avatar"
-              className="avatar-img shown"
-            />
-          </div>
-          <div className="caption">
-            <span>pixel-art</span>
-            <span className="live">● online</span>
-          </div>
+        <div className="hero-portrait avatar-card">
+          <img src={theme === "dark" ? "assets/avatar-dark.jpg" : "assets/avatar.jpg"}
+          alt="Vinay Yalamarthi" />
+          <div className="caption"><span>pixel-art</span><span className="live">● online</span></div>
         </div>
         <div className="hero-tail">
-          <p className="tagline">{D.tagline}. CS graduate focused on multi-agent systems and scalable real-time backend infrastructure.</p>
+          <p className="tagline">{D.tagline}</p>
           <div className="hero-meta">
             <div>
               <span className="label">Status</span>
               <span className="value" style={{ cursor: "pointer" }} onClick={onLiveClick}>
-                <span className="dot" />Open to collaboration
+                <span className="dot" />Building & exploring ventures
               </span>
             </div>
             <div>
@@ -239,17 +230,17 @@ function About() {
         <div className="section-head reveal">
           <div>
             <span className="eyebrow"><span className="num">02</span> / About</span>
-            <h2>Engineer, tinkerer, curious by default.</h2>
+            <h2>Entrepreneur by mindset. Engineer by training.</h2>
           </div>
           <span className="meta">{`// about.md`}</span>
         </div>
         <div className="about-grid reveal">
           <div className="about-side">
-            <div className="row"><span className="k">Focus</span><span className="v">AI · Blockchain · Full-Stack</span></div>
-            <div className="row"><span className="k">Stack</span><span className="v">Python · Next.js · Solidity</span></div>
-            <div className="row"><span className="k">Studied</span><span className="v">Computer Science (B.Tech)</span></div>
-            <div className="row"><span className="k">Lives in</span><span className="v">Visakhapatnam, Andhra Pradesh</span></div>
-            <div className="row"><span className="k">Available</span><span className="v">Prototypes & roles</span></div>
+            <div className="row"><span className="k">Focus</span><span className="v">Entrepreneurship · AI · Products</span></div>
+            <div className="row"><span className="k">Work</span><span className="v">Technology · Automation · Software</span></div>
+            <div className="row"><span className="k">Studied</span><span className="v">Computer Science, VIT Vellore</span></div>
+            <div className="row"><span className="k">Lives in</span><span className="v">{D.location}</span></div>
+            <div className="row"><span className="k">Available</span><span className="v">Partnerships & Collaborations</span></div>
           </div>
           <div className="body">
             {D.about.map((p, i) => <p key={i}>{p}</p>)}
@@ -275,8 +266,8 @@ function Experience() {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <span className="eyebrow"><span className="num">03</span> / Experience</span>
-            <h2>Where I've worked.</h2>
+            <span className="eyebrow"><span className="num">05</span> / Experience</span>
+            <h2>My journey.</h2>
           </div>
           <span className="meta">1 role · 1 company</span>
         </div>
@@ -372,7 +363,7 @@ function EduCerts() {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <span className="eyebrow"><span className="num">04</span> / Education &amp; Certs</span>
+            <span className="eyebrow"><span className="num">07</span> / Education &amp; Certs</span>
             <h2>Credentials.</h2>
           </div>
           <span className="meta">{`// education + Certification`}</span>
@@ -389,7 +380,7 @@ function EduCerts() {
               >
                 <div className="school">{e.school}</div>
                 <div className="deg">{e.degree}</div>
-                <div className="when">{e.years} · {e.detail}</div>
+                <div className="when">{e.years}{i === 0 && " · " + e.detail}</div>
                 {e.pdfUrl && <div className="cert-preview-hint">View ↗</div>}
               </div>
             ))}
@@ -430,10 +421,10 @@ function Featured() {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <span className="eyebrow"><span className="num">05</span> / Featured</span>
-            <h2>Things I'm proud of.</h2>
+            <span className="eyebrow"><span className="num">03</span> / Featured</span>
+            <h2>Featured products.</h2>
           </div>
-          <span className="meta">{D.featured.length} selected systems</span>
+          <span className="meta">{D.featured.length} products</span>
         </div>
         <div className="feature-grid">
           {D.featured.map((p, i) => (
@@ -478,10 +469,10 @@ function Projects() {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <span className="eyebrow"><span className="num">06</span> / Projects</span>
-            <h2>More Projects.</h2>
+            <span className="eyebrow"><span className="num">04</span> / Projects</span>
+            <h2>Projects & experiments.</h2>
           </div>
-          <span className="meta">{D.projects.length} hackathons & pipelines</span>
+          <span className="meta">{D.projects.length} projects</span>
         </div>
         <div className="proj-grid reveal">
           {D.projects.map((p) => (
@@ -516,8 +507,8 @@ function Courses() {
       <div className="wrap">
         <div className="section-head reveal">
           <div>
-            <span className="eyebrow"><span className="num">07</span> / Community &amp; Honors</span>
-            <h2>Always learning.</h2>
+            <span className="eyebrow"><span className="num">06</span> / Community &amp; Honors</span>
+            <h2>Achievements & community.</h2>
           </div>
           <span className="meta">{D.courses.length} listings</span>
         </div>
@@ -555,8 +546,11 @@ function Contact() {
           <span className="meta">{``}</span>
         </div>
         <h2 className="lead reveal">
-          Have an idea, a role, or a hard problem? <em>Let's talk.</em>
+          Have an idea worth building? <em>Let’s talk.</em>
         </h2>
+        <p className="reveal">
+          I’m open to business opportunities, product ideas, and partnerships. Let’s see what we can build together.
+        </p>
         <a className="email-link reveal" href={`mailto:${c.email}`}>
           {c.email}
           <span className="arrow">↗</span>
@@ -581,7 +575,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="foot wrap">
-      <span>© 2026 Yalamarthi Vinay Sanyasi Setty</span>
+      <span>© 2026 {D.name}</span>
       <span>Built with care · Last updated May 2026</span>
     </footer>
   );
@@ -675,12 +669,11 @@ function App() {
   }, [t.theme, t.accent, t.pixel]);
   const [termOpen, setTermOpen] = useState(false);
   const [termLines, setTermLines] = useState([]);
-  const [avatarClicks, setAvatarClicks] = useState(0);
-  const [avatarFx, setAvatarFx] = useState("");
+  const [, setNameClicks] = useState(0);
 
   // active section tracking
   useEffect(() => {
-    const ids = ["about", "experience", "education", "featured", "projects", "courses", "contact"];
+    const ids = ["about", "featured", "projects", "experience", "courses", "education", "contact"];
     const els = ids.map(id => document.getElementById(id)).filter(Boolean);
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -737,10 +730,10 @@ function App() {
           "[ok] elevated privileges granted",
           "",
           "user      : vinay.yalamarthi",
-          "role      : AI, Blockchain & Full-Stack Engineer",
+          "role      : Tech Entrepreneur & Product Builder",
           "stack     : Python · LangGraph · Solidity · React · Next.js",
-          "specialty : RAG workflows · GenAI agents · Smart Contracts · scalable systems",
-          "fun_fact  : 100% SSC aggregate school score",
+          "specialty : AI products · automation · rapid prototyping",
+          "fun_fact  : Caterpillar and Centific finalist",
           "",
           "$ tip:  you found one. there are [5] gems total."
         ]);
@@ -783,16 +776,12 @@ function App() {
     /* eslint-enable no-console */
   }, []);
 
-  // GEM 2: avatar clicks
-  const onAvatarClick = () => {
-    setAvatarClicks(c => {
+  // GEM 2: name clicks
+  const onNameClick = () => {
+    setNameClicks(c => {
       const n = c + 1;
-      setAvatarFx("wiggle");
-      setTimeout(() => setAvatarFx(""), 600);
       if (n === 5) {
         unlock("avatar");
-        setAvatarFx("glitch");
-        setTimeout(() => setAvatarFx(""), 1200);
       }
       return n;
     });
@@ -805,11 +794,9 @@ function App() {
       "$ status --whisper",
       "[off-record] hello there! thanks for clicking.",
       "",
-      "I'm always interested in:",
-      "  · conversational security copilots (LangGraph)",
-      "  · LLM pipeline evaluations (RAG vs fine-tuning)",
-      "  · decentralized applications (Web3 / Solidity / Smart Contracts)",
-      "  · full-stack dashboard optimizations",
+      "  · testing new product ideas",
+      "  · AI tools for everyday business workflows",
+      "  · partnerships and rapid prototyping",
       "  · rapid prototyping and hackathons",
       "",
       "$ if any of those resonate — [contact]."
@@ -825,18 +812,13 @@ function App() {
         onToggleTheme={toggleTheme}
       />
       <main>
-        <Hero
-          onAvatarClick={onAvatarClick}
-          onLiveClick={onLiveClick}
-          avatarFx={avatarFx}
-          theme={t.theme}
-        />
+        <Hero theme={t.theme} onNameClick={onNameClick} onLiveClick={onLiveClick} />
         <About />
-        <Experience />
-        <EduCerts />
         <Featured />
         <Projects />
+        <Experience />
         <Courses />
+        <EduCerts />
         <Contact />
       </main>
       <Footer />
